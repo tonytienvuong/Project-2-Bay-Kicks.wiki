@@ -3,7 +3,7 @@
 A full-stack sneaker storefront: React in the browser, Node + Express on the server,
 MongoDB Atlas for the data. Accounts, a session cart and a real checkout with orders.
 
-**Group 7** — Tien Vuong, Benjamin Samok, Patrick Simpauco · CS351-02-1, Dr. Grewe, Fall 2026
+**Group 7** — Tien Vuong, Benjamin Samok· CS351-02-1, Dr. Grewe, Fall 2026
 
 | | |
 |---|---|
