@@ -1,6 +1,6 @@
 # Shopping and view cart demo
 
-> **Video (unlisted YouTube):** _paste the link here — replace this line_
+> **Video (unlisted YouTube):** (https://youtu.be/x-1gclcFQDM)
 
 The video walks through shopping: several **different product pages**, each one added to
 the cart, with the cart opened at **different points during the shopping trip** so the
@@ -20,23 +20,6 @@ running list of items is visible each time.
 6. On the cart page, press **+** and **−** on a line and watch the count and subtotal
    follow; **Remove** one line and watch it leave the list.
 
-## What the demo is proving
 
-- The cart survives moving between pages — it is **not** held in the browser tab's memory
-  alone, it is a session on the server, and the app asks `GET /api/cart` for the truth
-  after every change.
-- The nav bar count and the cart page always agree, because both come from the same
-  server answer.
-- Adding the same product twice in the same size raises the quantity instead of making a
-  duplicate line; a different size makes a separate line.
 
-## What happens in the code
 
-`POST /api/cart` runs `cartController.addToCart`. It looks the product up in the
-`products` collection, so the price stored on the line is the database's price and not
-whatever the browser sent. It then finds the matching line by product **+ size + colour**
-and increments it, capped at the product's stock.
-
-Every cart change answers with the whole cart and its count, so the React side never has
-to guess — it redraws from the response. The cart code is explained line by line on
-[the cart code explained](Cart-Code-Explained).
