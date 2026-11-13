@@ -6,8 +6,6 @@ maintainable by the people who submit it — this page is the honest record.
 
 ## What was asked for
 
-- Restructure the Project 1 React storefront into the top-level `client/` and `server/`
-  layout the project page asks for, keeping the views and styling from Project 1.
 - An Express server with `body-parser`, `express-session`, routes → controllers, and one
   MongoDB connection opened in `startServer()`.
 - The account endpoints: create, login, logout, read and update a profile, with bcrypt
@@ -34,9 +32,3 @@ components, the `Dockerfile`, the `docs/` site, and this Wiki.
 - Rewrote the parts that did not fit the Project 1 code the group had written, and fixed
   what the first live run broke.
 
-## What the group can explain without the tool
-
-Every file that carries a rubric item is walked through in
-[the cart code explained](Cart-Code-Explained) and in the
-[code tour](https://tonytienvuong.github.io/Project-2-Bay-Kicks/code-tour.html), which maps
-each requirement to the function that implements it.
