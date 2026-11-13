@@ -24,19 +24,3 @@ after** the order is placed.
 6. Back on the site, the cart is now empty, and **the cart again → Checkout is refused**
    because there is nothing to buy.
 
-## What the demo is proving
-
-- Checkout writes a real order document with a **reference back to the user** — that
-  `userId` is the MongoDB `_id` of the account that placed it.
-- The order stores the **total including tax**, broken out as subtotal, tax and total.
-- The payment document holds **`cardType` and `last4` only** — no full card number, no CVV.
-- An empty cart cannot be checked out, so refreshing the confirmation page cannot place a
-  second order.
-
-## What happens in the code
-
-`GET /api/checkout` builds the numbers the page displays from the session cart.
-`POST /api/orders` (`orderController.createOrder`) re-reads every product from the
-`products` collection and re-prices the lines, so the total cannot be tampered with from
-the browser. It then inserts one document into `orders`, and only after a successful
-insert clears `req.session.cart`.
