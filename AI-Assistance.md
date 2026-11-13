@@ -1,42 +1,36 @@
-# AI assistance
+# AI Assistance — Project 2
 
-What AI was used for on Project 2, what it produced, and what the group did with it.
-The course allows AI assistance and asks that submitted code be understood, explained and
-maintainable by the people who submit it — this page is the honest record.
+AI was used to assist with development, debugging, and documentation for Bay Kicks. The group reviewed, tested, and modified the generated code to meet the CS351 project requirements.
 
-## What was asked for
+## How AI Was Used
 
-- Restructure the Project 1 React storefront into the top-level `client/` and `server/`
-  layout the project page asks for, keeping the views and styling from Project 1.
-- An Express server with `body-parser`, `express-session`, routes → controllers, and one
-  MongoDB connection opened in `startServer()`.
-- The account endpoints: create, login, logout, read and update a profile, with bcrypt
-  hashes and server-side re-validation.
-- The session cart and the cart page endpoints.
-- Checkout that writes an order with a reference to the user document.
-- A Dockerfile so one Cloud Run service serves the API and the built React app.
-- The `/docs` site, the Wiki pages, and the wording of the README.
+AI assisted with:
 
-## What came back
+- **Project Structure:** Organizing the React frontend (`client/`) and Express backend (`server/`).
+- **Backend Development:** Creating API routes, controllers, MongoDB connections, and session handling.
+- **User Accounts:** Implementing registration, login, password hashing, and profile updates.
+- **Shopping Cart & Checkout:** Managing cart operations and saving orders to MongoDB.
+- **Deployment:** Configuring Docker and Google Cloud Run.
+- **Documentation:** Organizing the README, Wiki, and code explanations.
 
-The server in `server/`, the new `client/src/api.js`, the restructured `App.jsx` and
-components, the `Dockerfile`, the `docs/` site, and this Wiki.
+## What the Group Did
 
-## What the group changed or checked
+The group reviewed and adjusted the AI-assisted code to fit the existing Project 1 application and course requirements.
 
-- Ran the app and the endpoints locally against a real Atlas database, end to end:
-  signup, duplicate signup, login, wrong password, add to cart, quantity change, remove,
-  checkout, order visible in `orders`, empty-cart refused.
-- Checked that `users` documents contain `passwordHash` and no plain password, and that
-  `orders` documents contain `cardType` + `last4` and no card number.
-- Adapted the naming to the course material (`body-parser`, the `Mat/MongoDB` sample's
-  controller/route split, `ServerApiVersion` from Lab 10).
-- Rewrote the parts that did not fit the Project 1 code the group had written, and fixed
-  what the first live run broke.
+We also tested:
 
-## What the group can explain without the tool
+- Account registration, login, and invalid credentials.
+- Shopping cart operations and checkout.
+- MongoDB storage for users and orders.
+- Password hashing and safe storage of payment information.
+- Local functionality and deployment issues.
 
-Every file that carries a rubric item is walked through in
-[the cart code explained](Cart-Code-Explained) and in the
-[code tour](https://tonytienvuong.github.io/Project-2-Bay-Kicks/code-tour.html), which maps
-each requirement to the function that implements it.
+Any issues found during testing were corrected and tested again.
+
+## Understanding the Code
+
+The group is responsible for the submitted code and its functionality. We reviewed the implementation and prepared explanations of the major components.
+
+## Summary
+
+AI served as a development and learning tool. The group remained responsible for reviewing, testing, understanding, and maintaining the final project.
