@@ -1,6 +1,6 @@
 # Checkout demo
 
-> **Video (unlisted YouTube):** _paste the link here — replace this line_
+> **Video (unlisted YouTube):** (https://youtu.be/3K6Vgbxr_Us)
 
 The video shows the forms that collect the shipping address, billing address and payment,
 then the confirmation page, and finally the `orders` collection in Atlas **before and
