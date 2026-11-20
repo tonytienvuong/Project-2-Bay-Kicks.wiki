@@ -1,10 +1,10 @@
-1. Intro:
+****1. **Intro**:****
  Bay Kicks is a website that allows customers to browse products, create accounts, manage their shopping carts, place orders, and view their order history.
 
 System Architecture : 
 <img width="600" height="900" alt="download" src="https://github.com/user-attachments/assets/cfb1c67d-7a9e-4b27-8bc7-650f743b643f" />
 
-2. About application
+**2. About application**
 The application is divided into three main layers.
 
 Frontend: we use React to manage the user interface, components, and application states.
