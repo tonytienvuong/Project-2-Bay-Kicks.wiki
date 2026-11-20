@@ -17,29 +17,29 @@ Database: we use MongoDB Atlas to permanently store our products, users, and ord
 
 
 Create Account: 
-<img width="1284" height="4610" alt="mermaid-diagram (1)" src="https://github.com/user-attachments/assets/a03980d2-b627-4b11-b062-0b32fec1104a" />
+<img width="1200" height="1800" alt="mermaid-diagram (1)" src="https://github.com/user-attachments/assets/a03980d2-b627-4b11-b062-0b32fec1104a" />
 
 
 Login: 
-<img width="1282" height="4210" alt="mermaid-diagram (2)" src="https://github.com/user-attachments/assets/ae46f46a-a609-46c8-a1c1-d48cc7664bc3" />
+<img width="1200" height="1800" alt="mermaid-diagram (2)" src="https://github.com/user-attachments/assets/ae46f46a-a609-46c8-a1c1-d48cc7664bc3" />
 
 
 Logout: 
-<img width="1000" height="2792" alt="mermaid-diagram (3)" src="https://github.com/user-attachments/assets/85f797cf-1f80-4e2c-b80a-7623bb3b4184" />
+<img width="1200" height="1800" alt="mermaid-diagram (3)" src="https://github.com/user-attachments/assets/85f797cf-1f80-4e2c-b80a-7623bb3b4184" />
 
 Add to cart : 
-<img width="1601" height="4376" alt="image" src="https://github.com/user-attachments/assets/91bf4392-badc-4b42-8a53-47c0aed82dd9" />
+<img width="1200" height="1800" alt="image" src="https://github.com/user-attachments/assets/91bf4392-badc-4b42-8a53-47c0aed82dd9" />
 
 Add, Minus Quantity of a product AND Remove Product:
-<img width="2300" height="4410" alt="image" src="https://github.com/user-attachments/assets/a3c601f5-01e7-4a3f-9a7d-3b23ac935213" />
+<img width="1200" height="1800" alt="image" src="https://github.com/user-attachments/assets/a3c601f5-01e7-4a3f-9a7d-3b23ac935213" />
 
 
 Checkout and Place Order: 
-<img width="1376" height="4034" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/3dbbc92d-596f-463e-8c0e-c924ac909bbf" />
+<img width="1200" height="1800" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/3dbbc92d-596f-463e-8c0e-c924ac909bbf" />
 
 
 View Cart and Calculate Subtotal:
-<img width="2723" height="4261" alt="image" src="https://github.com/user-attachments/assets/bec5d0c7-fafd-4fed-bc78-e76ebd46b321" />
+<img width="1200" height="1800" alt="image" src="https://github.com/user-attachments/assets/bec5d0c7-fafd-4fed-bc78-e76ebd46b321" />
 
 
 
