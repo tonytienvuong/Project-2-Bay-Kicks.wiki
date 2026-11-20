@@ -1,105 +1,15 @@
-****1. **Intro**:****
- Bay Kicks is a website that allows customers to browse products, create accounts, manage their shopping carts, place orders, and view their order history.
+<html>
+<body>
+<!--StartFragment--><h1><span>Bay Kicks — System Architecture &amp; Application Workflows</span></h1><h2><span>1. Project Overview</span></h2><p><strong><span>Bay Kicks</span></strong><span> is a full-stack e-commerce web application that allows customers to browse sneakers, create accounts, manage shopping carts, place orders, and view their order history.</span></p><p><span>The application uses React for the frontend, Node.js and Express for the backend, and MongoDB Atlas for database storage.</span></p><h2><span>2. System Architecture</span></h2><p><span>Bay Kicks follows a three-layer architecture that separates the user interface, server-side logic, and database operations.</span></p><p><span>&lt;img width="600" alt="Bay Kicks System Architecture" src="</span><a href="https://github.com/user-attachments/assets/cfb1c67d-7a9e-4b27-8bc7-650f743b643f"><span>https://github.com/user-attachments/assets/cfb1c67d-7a9e-4b27-8bc7-650f743b643f</span></a><span>" /&gt;</span></p><h3><span>Frontend — React</span></h3><p><span>Responsible for the user interface and user interactions.</span></p><ul><li><p><span>Displays products, account forms, and shopping cart information.</span></p></li><li><p><span>Manages component state and updates the interface.</span></p></li><li><p><span>Communicates with the backend through HTTP API requests.</span></p></li></ul><h3><span>Backend — Node.js &amp; Express</span></h3><p><span>Responsible for processing requests and managing application logic.</span></p><ul><li><p><span>Handles API routes and incoming requests.</span></p></li><li><p><span>Validates user input.</span></p></li><li><p><span>Manages authentication and sessions.</span></p></li><li><p><span>Processes shopping cart operations and orders.</span></p></li><li><p><span>Communicates with MongoDB Atlas.</span></p></li></ul><h3><span>Database — MongoDB Atlas</span></h3><p><span>Responsible for persistent application data.</span></p><ul><li><p><span>Stores user accounts and password hashes.</span></p></li><li><p><span>Stores product information and inventory.</span></p></li><li><p><span>Stores completed orders and order history.</span></p></li></ul><p><strong><span>Note:</span></strong><span> Shopping carts are managed through server-side sessions rather than being stored as permanent MongoDB cart documents.</span></p><div><hr></div><h2><span>3. Application Workflows</span></h2><p><span>The following decision trees illustrate how the frontend, backend, and database interact during important application operations.</span></p><p><span>Each diagram shows the sequence of operations, validation checks, and possible outcomes.</span></p><h3><span>3.1 Create Account</span></h3><p><span>&lt;img width="700" alt="Create Account Decision Tree" src="</span><a href="https://github.com/user-attachments/assets/a03980d2-b627-4b11-b062-0b32fec1104a"><span>https://github.com/user-attachments/assets/a03980d2-b627-4b11-b062-0b32fec1104a</span></a><span>" /&gt;</span></p><p><strong><span>Workflow Summary</span></strong></p><ol start="1"><li><p><span>The customer enters their account information through the React frontend.</span></p></li><li><p><span>The frontend sends a POST request to the backend.</span></p></li><li><p><span>The backend validates the submitted information.</span></p></li><li><p><span>MongoDB is checked for an existing username or email.</span></p></li><li><p><span>If the information is valid, the password is hashed using bcrypt.</span></p></li><li><p><span>The new account is inserted into MongoDB.</span></p></li><li><p><span>The backend returns a response, and the frontend displays the result.</span></p></li></ol><p><strong><span>Key Concept:</span></strong><span> Account validation and password hashing are handled on the backend to protect user information.</span></p><h3><span>3.2 Login</span></h3><p><span>&lt;img width="700" alt="Login Decision Tree" src="</span><a href="https://github.com/user-attachments/assets/ae46f46a-a609-46c8-a1c1-d48cc7664bc3"><span>https://github.com/user-attachments/assets/ae46f46a-a609-46c8-a1c1-d48cc7664bc3</span></a><span>" /&gt;</span></p><p><strong><span>Workflow Summary</span></strong></p><ol start="1"><li><p><span>The customer enters their login credentials.</span></p></li><li><p><span>The frontend sends the credentials to the backend.</span></p></li><li><p><span>The backend searches MongoDB for the user.</span></p></li><li><p><span>bcrypt compares the submitted password against the stored password hash.</span></p></li><li><p><span>If the credentials are valid, the backend creates an authenticated session.</span></p></li><li><p><span>The frontend receives the response and updates the interface.</span></p></li></ol><p><strong><span>Key Concept:</span></strong><span> Express sessions allow the backend to recognize authenticated users across requests.</span></p><h3><span>3.3 Logout</span></h3><p><span>&lt;img width="700" alt="Logout Decision Tree" src="</span><a href="https://github.com/user-attachments/assets/85f797cf-1f80-4e2c-b80a-7623bb3b4184"><span>https://github.com/user-attachments/assets/85f797cf-1f80-4e2c-b80a-7623bb3b4184</span></a><span>" /&gt;</span></p><p><strong><span>Workflow Summary</span></strong></p><ol start="1"><li><p><span>The customer selects Logout.</span></p></li><li><p><span>The frontend sends a logout request to the backend.</span></p></li><li><p><span>The backend destroys the authenticated session.</span></p></li><li><p><span>The frontend updates the application to reflect the logged-out state.</span></p></li></ol><p><strong><span>Key Concept:</span></strong><span> Logout removes the server-side authentication session so the user is no longer recognized as logged in.</span></p><div><hr></div><h2><span>4. Shopping Cart Workflows</span></h2><p><span>This section explains how products are added, displayed, updated, and removed from the shopping cart.</span></p><h3><span>4.1 Add Product to Cart</span></h3><p><span>&lt;img width="700" alt="Add Product to Cart Decision Tree" src="</span><a href="https://github.com/user-attachments/assets/91bf4392-badc-4b42-8a53-47c0aed82dd9"><span>https://github.com/user-attachments/assets/91bf4392-badc-4b42-8a53-47c0aed82dd9</span></a><span>" /&gt;</span></p><p><strong><span>Workflow Summary</span></strong></p><ol start="1"><li><p><span>The customer selects a product and its options.</span></p></li><li><p><span>The frontend sends an API request to the backend.</span></p></li><li><p><span>The backend checks MongoDB to verify the product, variation, and inventory.</span></p></li><li><p><span>The backend checks whether the same product, size, and color already exist in the cart.</span></p></li><li><p><span>If the item exists, its quantity is increased. Otherwise, a new cart item is created.</span></p></li><li><p><span>The updated cart is maintained in the server-side session.</span></p></li></ol><p><strong><span>Key Concept:</span></strong><span> The shopping cart is session-based, while MongoDB provides product information and inventory data.</span></p><h3><span>4.2 View Cart and Calculate Subtotal</span></h3><p><span>&lt;img width="700" alt="View Cart and Calculate Subtotal Decision Tree" src="</span><a href="https://github.com/user-attachments/assets/bec5d0c7-fafd-4fed-bc78-e76ebd46b321"><span>https://github.com/user-attachments/assets/bec5d0c7-fafd-4fed-bc78-e76ebd46b321</span></a><span>" /&gt;</span></p><p><strong><span>Workflow Summary</span></strong></p><ol start="1"><li><p><span>The customer opens the shopping cart.</span></p></li><li><p><span>The frontend requests the current cart information from the backend.</span></p></li><li><p><span>The backend retrieves the cart information from the session.</span></p></li><li><p><span>The frontend displays the cart items and quantities.</span></p></li><li><p><span>The displayed subtotal is calculated by multiplying each item's price by its quantity and adding the results.</span></p></li></ol><p><strong><span>Subtotal Formula</span></strong></p><p><code><span>Subtotal = Σ (Product Price × Quantity)</span></code></p><p><strong><span>Key Concept:</span></strong><span> React displays the cart and its calculated subtotal, while the backend maintains the session cart.</span></p><h3><span>4.3 Update Quantity and Remove Products</span></h3><p><span>&lt;img width="700" alt="Update Quantity and Remove Product Decision Tree" src="</span><a href="https://github.com/user-attachments/assets/a3c601f5-01e7-4a3f-9a7d-3b23ac935213"><span>https://github.com/user-attachments/assets/a3c601f5-01e7-4a3f-9a7d-3b23ac935213</span></a><span>" /&gt;</span></p><p><strong><span>Workflow Summary</span></strong></p><ol start="1"><li><p><span>The customer increases or decreases an item's quantity or removes an item.</span></p></li><li><p><span>The frontend sends an API request to the backend.</span></p></li><li><p><span>The backend processes the requested cart modification.</span></p></li><li><p><span>The server-side cart is updated.</span></p></li><li><p><span>The backend returns the updated cart.</span></p></li><li><p><span>The frontend updates the displayed quantities and subtotal.</span></p></li></ol><p><strong><span>Key Concept:</span></strong><span> Cart modifications are processed by the backend, and React updates the interface using the returned information.</span></p><div><hr></div><h2><span>5. Checkout and Order Processing</span></h2><h3><span>5.1 Checkout and Place Order</span></h3><p><span>&lt;img width="700" alt="Checkout and Place Order Decision Tree" src="</span><a href="https://github.com/user-attachments/assets/3dbbc92d-596f-463e-8c0e-c924ac909bbf"><span>https://github.com/user-attachments/assets/3dbbc92d-596f-463e-8c0e-c924ac909bbf</span></a><span>" /&gt;</span></p><p><strong><span>Workflow Summary</span></strong></p><ol start="1"><li><p><span>The customer proceeds to checkout.</span></p></li><li><p><span>The application requires an authenticated user and a nonempty shopping cart.</span></p></li><li><p><span>The customer provides shipping, billing, and payment information.</span></p></li><li><p><span>The frontend submits the order information to the backend.</span></p></li><li><p><span>The backend retrieves current product prices from MongoDB.</span></p></li><li><p><span>The backend recalculates the subtotal, applies 9.5% sales tax, and determines the final total.</span></p></li><li><p><span>The completed order is inserted into MongoDB.</span></p></li><li><p><span>After successful order creation, the backend clears the shopping cart.</span></p></li><li><p><span>The frontend displays the order confirmation.</span></p></li></ol><p><strong><span>Order Calculation</span></strong></p><p><code><span>Subtotal = Σ (Product Price × Quantity)</span></code></p><p><code><span>Tax = Subtotal × 0.095</span></code></p><p><code><span>Total = Subtotal + Tax</span></code></p><p><strong><span>Key Concept:</span></strong><span> The backend recalculates order totals using database prices rather than trusting frontend calculations.</span></p><p><strong><span>Payment Note:</span></strong><span> Payment processing is simulated for this academic project. No actual financial transactions occur.</span></p><div><hr></div><h2><span>6. Technical Summary</span></h2>
+Component | Technology | Responsibility
+-- | -- | --
+Frontend | React | User interface and component state
+Backend | Node.js, Express | API requests and business logic
+Database | MongoDB Atlas | Persistent data storage
+Authentication | bcrypt | Password hashing and verification
+Session Management | Express Session | Authentication and shopping cart sessions
+Communication | HTTP / JSON | Frontend and backend data exchange
 
-System Architecture : 
-<img width="600" height="900" alt="download" src="https://github.com/user-attachments/assets/cfb1c67d-7a9e-4b27-8bc7-650f743b643f" />
-
-**2. About application**
-The application is divided into three main layers.
-
-Frontend: we use React to manage the user interface, components, and application states.
-
-Backend: we use Node.js and Express to handle API requests, data validation, and business logic.
-
-Database: we use MongoDB Atlas to permanently store our products, users, and orders.
-
-**3. Decision trees**
-
-
-
-
-
-Create Account: 
-<img width="1200" height="1800" alt="mermaid-diagram (1)" src="https://github.com/user-attachments/assets/a03980d2-b627-4b11-b062-0b32fec1104a" />
-When a user creates an account, the frontend collects their information and sends a POST request to our backend.
-
-The backend validates the information and communicates with MongoDB to check whether the username or email already exists.
-
-If everything is valid, we hash the password using bcrypt for security and insert the new user into our database.
-
-The backend then returns a successful response, and the user can proceed to log in.
-
-
-
-
-
-
-
-Login: 
-<img width="1200" height="1800" alt="mermaid-diagram (2)" src="https://github.com/user-attachments/assets/ae46f46a-a609-46c8-a1c1-d48cc7664bc3" />
-When a user attempts to log in, the frontend sends their credentials to the backend.
-
-The backend searches MongoDB for the user and uses bcrypt to compare the submitted password against the stored password hash.
-
-If the credentials are correct, the backend stores the user's information in an Express session, allowing the application to recognize the authenticated user.
-
-When the user logs out, the backend destroys that session.
-
-
-
-
-
-
-
-Logout: 
-<img width="1200" height="1800" alt="mermaid-diagram (3)" src="https://github.com/user-attachments/assets/85f797cf-1f80-4e2c-b80a-7623bb3b4184" />
-
-Add to cart 
-<img width="1200" height="1800" alt="image" src="https://github.com/user-attachments/assets/91bf4392-badc-4b42-8a53-47c0aed82dd9" />
-When a customer adds a product to their shopping cart, the frontend sends the selected product information to the backend.
-
-The backend communicates with MongoDB to verify the product, its available variations, and its inventory.
-
-If the same product with the same size and color already exists in the cart, we increase its quantity. Otherwise, we create a new cart item.
-
-The shopping cart itself is stored in the server-side session rather than MongoDB.
-
-
-Add, Minus Quantity of a product AND Remove Product:
-<img width="1200" height="1800" alt="image" src="https://github.com/user-attachments/assets/a3c601f5-01e7-4a3f-9a7d-3b23ac935213" />
-
-
-
-
-
-
-
-Checkout and Place Order: 
-<img width="1200" height="1800" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/3dbbc92d-596f-463e-8c0e-c924ac909bbf" />
-To proceed with checkout, the user must be logged in and have products in their shopping cart.
-
-The customer provides their shipping, billing, and payment information.
-
-When the customer places an order, the backend retrieves the current product prices from MongoDB and recalculates the subtotal, applies a 9.5 percent sales tax, and calculates the final total.
-
-Once the order is successfully inserted into MongoDB, the backend clears the shopping cart, and the frontend displays an order confirmation.
-
-For this project, payment processing is simulated, so no actual money is charged.
-
-
-
-
-
-
-
-View Cart and Calculate Subtotal:
-<img width="1200" height="1800" alt="image" src="https://github.com/user-attachments/assets/bec5d0c7-fafd-4fed-bc78-e76ebd46b321" />
-Within the shopping cart, customers can increase or decrease quantities and remove unwanted products.
-
-Every modification sends an API request to the backend, which processes the changes and returns the updated cart.
-
-The frontend then updates its cart state and recalculates the displayed subtotal by multiplying each product's price by its quantity and adding them together.
-
-
-
-
+<h2><span>7. Conclusion</span></h2><p><span>Bay Kicks demonstrates how a full-stack e-commerce application connects a React frontend, an Express backend, and a MongoDB Atlas database.</span></p><p><span>The project implements important e-commerce features, including account creation, authentication, shopping cart management, checkout, and order storage.</span></p><p><span>The decision trees document how requests move between application layers and how the system handles validation, successful operations, and errors.</span></p><!--EndFragment-->
+</body>
+</html>
