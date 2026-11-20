@@ -53,6 +53,20 @@ When the user logs out, the backend destroys that session.
 
 Logout: 
 <img width="1200" height="1800" alt="mermaid-diagram (3)" src="https://github.com/user-attachments/assets/85f797cf-1f80-4e2c-b80a-7623bb3b4184" />
+The customer selects Logout.
+
+The frontend sends a logout request to the backend.
+
+The backend destroys the authenticated session.
+
+The frontend updates the application to reflect the logged-out state.
+
+
+
+
+
+
+
 
 Add to cart 
 <img width="1200" height="1800" alt="image" src="https://github.com/user-attachments/assets/91bf4392-badc-4b42-8a53-47c0aed82dd9" />
@@ -65,9 +79,22 @@ If the same product with the same size and color already exists in the cart, we 
 The shopping cart itself is stored in the server-side session rather than MongoDB.
 
 
+
+
+
 Add, Minus Quantity of a product AND Remove Product:
 <img width="1200" height="1800" alt="image" src="https://github.com/user-attachments/assets/a3c601f5-01e7-4a3f-9a7d-3b23ac935213" />
+The customer selects a product and its options.
 
+The frontend sends an API request to the backend.
+
+The backend checks MongoDB to verify the product, variation, and inventory.
+
+The backend checks whether the same product, size, and color already exist in the cart.
+
+If the item exists, its quantity is increased. Otherwise, a new cart item is created.
+
+The updated cart is maintained in the server-side session.
 
 
 
@@ -76,15 +103,23 @@ Add, Minus Quantity of a product AND Remove Product:
 
 Checkout and Place Order: 
 <img width="1200" height="1800" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/3dbbc92d-596f-463e-8c0e-c924ac909bbf" />
-To proceed with checkout, the user must be logged in and have products in their shopping cart.
+The customer proceeds to checkout.
 
-The customer provides their shipping, billing, and payment information.
+The application requires an authenticated user and a nonempty shopping cart.
 
-When the customer places an order, the backend retrieves the current product prices from MongoDB and recalculates the subtotal, applies a 9.5 percent sales tax, and calculates the final total.
+The customer provides shipping, billing, and payment information.
 
-Once the order is successfully inserted into MongoDB, the backend clears the shopping cart, and the frontend displays an order confirmation.
+The frontend submits the order information to the backend.
 
-For this project, payment processing is simulated, so no actual money is charged.
+The backend retrieves current product prices from MongoDB.
+
+The backend recalculates the subtotal, applies 9.5% sales tax, and determines the final total.
+
+The completed order is inserted into MongoDB.
+
+After successful order creation, the backend clears the shopping cart.
+
+The frontend displays the order confirmation.
 
 
 
@@ -94,11 +129,15 @@ For this project, payment processing is simulated, so no actual money is charged
 
 View Cart and Calculate Subtotal:
 <img width="1200" height="1800" alt="image" src="https://github.com/user-attachments/assets/bec5d0c7-fafd-4fed-bc78-e76ebd46b321" />
-Within the shopping cart, customers can increase or decrease quantities and remove unwanted products.
+The customer opens the shopping cart.
 
-Every modification sends an API request to the backend, which processes the changes and returns the updated cart.
+The frontend requests the current cart information from the backend.
 
-The frontend then updates its cart state and recalculates the displayed subtotal by multiplying each product's price by its quantity and adding them together.
+The backend retrieves the cart information from the session.
+
+The frontend displays the cart items and quantities.
+
+The displayed subtotal is calculated by multiplying each item's price by its quantity and adding the results.
 
 
 
