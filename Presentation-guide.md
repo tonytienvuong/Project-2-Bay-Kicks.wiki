@@ -16,6 +16,9 @@ Database: we use MongoDB Atlas to permanently store our products, users, and ord
 **3. Decision trees**
 
 
+
+
+
 Create Account: 
 <img width="1200" height="1800" alt="mermaid-diagram (1)" src="https://github.com/user-attachments/assets/a03980d2-b627-4b11-b062-0b32fec1104a" />
 When a user creates an account, the frontend collects their information and sends a POST request to our backend.
@@ -27,6 +30,11 @@ If everything is valid, we hash the password using bcrypt for security and inser
 The backend then returns a successful response, and the user can proceed to log in.
 
 
+
+
+
+
+
 Login: 
 <img width="1200" height="1800" alt="mermaid-diagram (2)" src="https://github.com/user-attachments/assets/ae46f46a-a609-46c8-a1c1-d48cc7664bc3" />
 When a user attempts to log in, the frontend sends their credentials to the backend.
@@ -36,6 +44,11 @@ The backend searches MongoDB for the user and uses bcrypt to compare the submitt
 If the credentials are correct, the backend stores the user's information in an Express session, allowing the application to recognize the authenticated user.
 
 When the user logs out, the backend destroys that session.
+
+
+
+
+
 
 
 Logout: 
@@ -56,6 +69,11 @@ Add, Minus Quantity of a product AND Remove Product:
 <img width="1200" height="1800" alt="image" src="https://github.com/user-attachments/assets/a3c601f5-01e7-4a3f-9a7d-3b23ac935213" />
 
 
+
+
+
+
+
 Checkout and Place Order: 
 <img width="1200" height="1800" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/3dbbc92d-596f-463e-8c0e-c924ac909bbf" />
 To proceed with checkout, the user must be logged in and have products in their shopping cart.
@@ -67,6 +85,11 @@ When the customer places an order, the backend retrieves the current product pri
 Once the order is successfully inserted into MongoDB, the backend clears the shopping cart, and the frontend displays an order confirmation.
 
 For this project, payment processing is simulated, so no actual money is charged.
+
+
+
+
+
 
 
 View Cart and Calculate Subtotal:
